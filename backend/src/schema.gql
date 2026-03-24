@@ -1,0 +1,107 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserEntity {
+  id: ID!
+  name: String!
+  email: String!
+  role: Role!
+  country: Country!
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum Country {
+  INDIA
+  AMERICA
+}
+
+type AuthResponse {
+  accessToken: String!
+  user: UserEntity!
+}
+
+type RestaurantEntity {
+  id: ID!
+  name: String!
+  country: Country!
+}
+
+type MenuItemEntity {
+  id: ID!
+  name: String!
+  price: Float!
+  restaurantId: String!
+}
+
+type OrderItemEntity {
+  id: ID!
+  menuItemId: String!
+  quantity: Int!
+}
+
+type OrderEntity {
+  id: ID!
+  userId: String!
+  total: Float!
+  status: OrderStatus!
+  orderItems: [OrderItemEntity!]!
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+type PaymentMethodEntity {
+  id: ID!
+  userId: String!
+  type: String!
+}
+
+type Query {
+  getRestaurants: [RestaurantEntity!]!
+  getMenuItems(restaurantId: String!): [MenuItemEntity!]!
+  getMyOrders: [OrderEntity!]!
+}
+
+type Mutation {
+  signup(input: SignupInput!): AuthResponse!
+  login(input: LoginInput!): AuthResponse!
+  createOrder(input: CreateOrderInput!): OrderEntity!
+  checkoutOrder(orderId: String!): OrderEntity!
+  cancelOrder(orderId: String!): OrderEntity!
+  addPaymentMethod(input: AddPaymentMethodInput!): PaymentMethodEntity!
+}
+
+input SignupInput {
+  name: String!
+  email: String!
+  password: String!
+  role: Role!
+  country: Country!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input CreateOrderInput {
+  items: [OrderItemInput!]!
+}
+
+input OrderItemInput {
+  menuItemId: String!
+  quantity: Int!
+}
+
+input AddPaymentMethodInput {
+  type: String!
+}
